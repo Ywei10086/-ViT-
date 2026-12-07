@@ -265,7 +265,7 @@ python scripts/build_report.py
 
 解读比较时需结合实验设计：V1 与 V3 同时改变架构、优化器及训练预算；V2 与 V3 还存在在线增强差异。三种子实验用于观察训练稳定性，LoRA 与全量微调的 0.06 个百分点差异不足以支持普遍优劣结论。增强与秩消融展示 seed 42 下的变化，尤其 r 消融固定 alpha=16，秩与缩放同时变化。后续可补充同架构随机初始化 ViT、多种子消融和恒定 alpha/r 的秩比较，使各因素的贡献更容易区分。
 
-错误主要集中在相近品种的外观重叠，所选二十例还呈现视角、光照、遮挡与分辨率方面的挑战。下一步可优先在训练与验证阶段研究头部或主体区域裁剪、多视角增强及相似类别的专项采样，并用相同协议重新验证；当前结果不将这些设想视为已完成的改进。
+
 
 ## 附录：主实验逐种子结果
 
@@ -283,17 +283,3 @@ python scripts/build_report.py
 | V4 seed 42 | 8 | 95.38 | 93.81 | 0.9366 |
 | V4 seed 43 | 10 | 96.47 | 93.59 | 0.9344 |
 | V4 seed 44 | 9 | 95.38 | 94.63 | 0.9453 |
-
-## 参考文献与来源
-
-[1] Dosovitskiy, Alexey, et al. “An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.” ICLR, 2021. https://arxiv.org/abs/2010.11929
-
-[2] timm. “Model card for vit_base_patch16_224.augreg_in21k_ft_in1k.” Hugging Face. https://huggingface.co/timm/vit_base_patch16_224.augreg_in21k_ft_in1k
-
-[3] Hu, Edward J., et al. “LoRA: Low-Rank Adaptation of Large Language Models.” arXiv:2106.09685, 2021. https://arxiv.org/abs/2106.09685
-
-[4] Parkhi, Omkar M., et al. “Cats and Dogs.” CVPR, 2012. Oxford-IIIT Pet 数据集官方页面：https://www.robots.ox.ac.uk/~vgg/data/pets/
-
-[5] Selvaraju, Ramprasaath R., et al. “Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization.” IJCV, 2019. https://arxiv.org/abs/1610.02391
-
-本报告的实验数值均来自本项目保存的实际运行产物。文献用于说明方法和数据来源；17 组运行的结果不是文献中的指标。来源页面核对日期为 2026 年 12 月 7 日。
