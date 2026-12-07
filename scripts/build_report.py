@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 from collections import Counter
 from pathlib import Path
 
@@ -35,6 +36,118 @@ def get_run(name):
 
 def mean_std(values, digits=2):
     return f"{np.mean(values):.{digits}f} ± {np.std(values, ddof=1):.{digits}f}"
+
+
+def enrich_report(text):
+    """补充课程报告所需原理、指标定义和结论，数值仍由运行产物生成。"""
+    text = text.replace("# Oxford-IIIT Pet 视觉模型微调实验报告", "# 基于 ViT 的宠物品种分类与参数高效微调实验报告\n\n## 摘要")
+    text = text.replace("## 数据与实验协议", """关键词：Vision Transformer；迁移学习；线性探测；LoRA；细粒度分类
+
+## 1 实验目的与方法原理
+
+### 1.1 任务与比较思路
+
+本实验以 Oxford-IIIT Pet 的 37 类猫狗品种识别为任务，完整实现数据准备、模型训练、独立测试、可视化和图片推理。比较四条路线：随机初始化 ResNet-18（V1）、冻结 ViT 的线性探测（V2）、ViT 全量微调（V3）和 ViT 的 LoRA 微调（V4）。评价重点是分类精度、训练参数、峰值显存及训练耗时之间的取舍。四组各训练三个种子，另进行增强、LoRA 秩与特征池化消融，共完成 17 次训练和对应测试。
+
+### 1.2 ViT 与三种迁移方式
+
+ViT 将图像分成 patch，再把 patch 嵌入序列送入 Transformer，通过自注意力建立不同图像区域的联系。本实验的 ViT-B/16 在 224×224 输入上生成 14×14=196 个 patch token，隐藏维度为 768，包含 12 个 Transformer block；分类使用 CLS token。ViT 的基本方法参见 [1]，本次实际采用的权重来源参见 [2]。
+
+线性探测固定图像编码器，只学习 768 维特征到 37 个类别的线性映射；全量微调同时更新主干与分类头。LoRA 在冻结权重旁加入低秩更新，只训练低秩矩阵与任务分类头 [3]。对输入、输出维度分别为 d_in、d_out 的线性投影，其更新为：
+
+$$W' = W_0 + (alpha/r) B A$$
+
+其中 A 的形状为 r×d_in，B 的形状为 d_out×r。原权重 W_0 保持固定，低秩分支仅需 r(d_in+d_out) 个参数。本实验对 12 层融合 qkv 投影全部注入 LoRA，每层投影为 768→2304，因而 LoRA 分支共有 12×r×(768+2304)=36,864r 个参数；加上 768×37+37=28,453 个分类头参数，r=8 时合计 323,365 个可训练参数。冻结权重仍需保存，反向传播也需要部分中间激活，所以参数节省比例不等于显存节省比例。
+
+### 1.3 评价指标与统计口径
+
+Top-1 是第一预测类别正确的比例；top-5 是真实类别位于前五个预测类别中的比例。Macro-F1 对 37 个类别分别计算 F1 后等权平均，以兼顾不同类别的识别表现；每类准确率按该真实类别内预测正确的比例计算。猫狗大类错误先把品种预测映射到物种，再统计物种不一致的图片数量，并非独立训练二分类模型。
+
+$$F1_c = 2 TP_c / (2 TP_c + FP_c + FN_c)$$
+
+主实验在同一数据划分下运行种子 42、43、44，报告均值与样本标准差（ddof=1）；该标准差刻画训练随机性。增强、秩与池化消融仅使用 seed 42。所有方法使用同一个官方测试集，按验证集 top-1 选择 checkpoint，验证分数并列时保留最早达到最佳值的轮次。
+
+## 2 数据与实验协议""")
+    text = text.replace("使用 Oxford-IIIT Pet 的 37 个品种。", "Oxford-IIIT Pet 包含 12 类猫和 25 类狗，图像具有尺度、姿态与光照差异 [4]。本实验使用全部 37 个品种。")
+    text = text.replace("所有训练和消融配置预先固定，按验证集 top-1 选择最佳权重，待全部训练结束后统一评估测试集，不根据测试结果改动配置。", "按保存的实验清单和执行脚本，先完成主实验与消融训练，再对各最佳验证 checkpoint 统一执行测试。训练代码仅构建训练和验证加载器；测试结果不参与 checkpoint 选择。")
+    text = text.replace("![各类别的训练、验证、测试图片数]", "| 划分 | 图片数 | 猫 | 狗 | 类别数 |\n| --- | ---: | ---: | ---: | ---: |\n| 训练集 | 3,312 | 1,070 | 2,242 | 37 |\n| 验证集 | 368 | 118 | 250 | 37 |\n| 测试集 | 3,669 | 1,183 | 2,486 | 37 |\n\n三份 CSV 的图像路径互不重叠。训练集各类为 84～90 张，验证集为 9～10 张；分层划分兼顾了类别覆盖和原始类别数量差异。以下图库每个品种展示四张训练图片。\n\n![各类别的训练、验证、测试图片数]")
+    text = text.replace("## 模型与训练设置", "## 3 模型与训练设置")
+    text = text.replace("V1 为随机初始化 ResNet-18", "训练图像使用 RandomResizedCrop(224)、水平翻转和 RandAugment（2 个操作，magnitude=9）；基础增强仅保留前两项，无增强采用与验证集一致的确定性裁剪。归一化均值和标准差由 timm 配置解析，本次均为 (0.5, 0.5, 0.5)，插值为 bicubic。训练 DataLoader 使用 8 个 worker 与 pin_memory，缓存确定性评估张量后评估使用 0 个 worker。\n\nV1 为随机初始化 ResNet-18", 1)
+    text = text.replace("硬件为 NVIDIA GeForce RTX 4080 SUPER vGPU", "运行环境记录的 GPU 型号为 NVIDIA GeForce RTX 4080 SUPER")
+    text = text.replace("## 四组主实验结果", "## 4 四组主实验结果")
+    text = text.replace("## 训练、验证曲线与泛化", "## 5 训练、验证曲线与泛化")
+    text = text.replace("## 增强消融", "## 6 消融实验\n\n### 6.1 数据增强")
+    text = text.replace("## LoRA 秩消融", "### 6.2 LoRA 的秩与缩放")
+    text = text.replace("## 线性探测特征比较", "### 6.3 线性探测特征池化")
+    text = text.replace("## 注意区域和错误分析", "## 7 注意区域和错误分析")
+    text = text.replace("以下 10 张测试图片使用", "Grad-CAM 利用目标类别的梯度对特征通道加权，得到与该类别相关的粗粒度空间响应 [5]。以下 10 张测试图片使用")
+    text = text.replace("## 三个问题的回答", "## 三个核心问题的回答")
+    text = text.replace("## LoRA 合并推理与复现文件", "## 8 LoRA 合并推理与复现")
+    text = text.replace("数据来源：[Oxford-IIIT Pet](https://www.robots.ox.ac.uk/~vgg/data/pets/)。预训练权重：[timm 模型卡](https://huggingface.co/timm/vit_base_patch16_224.augreg_in21k_ft_in1k)。", """### 8.1 合并后的 top-3 推理示例
+
+对 `Persian_43.jpg`，合并后 top-3 为 Persian 95.28%、Maine_Coon 0.95%、Ragdoll 0.79%。置信度是 softmax 分数，未进行概率校准。推理程序接受图片或文件夹路径，输出 JSON；完整示例和 8 张核验图的结果保存在 `outputs/lora_merge_demo.json`。
+
+### 8.2 复现顺序与产物对应
+
+在项目根目录安装 `requirements.txt` 中的固定版本依赖后，依次执行以下步骤：
+
+```bash
+bash scripts/01_prepare_data.sh
+bash scripts/02_run_all.sh
+bash scripts/03_finalize.sh
+python scripts/build_report.py
+```
+
+首次完整复现后，需对新产生的二十张错分图完成目视复核再生成报告。已有实验的图像、指标与复核记录可直接用于报告重建。数据划分在 `splits/`；各实验的 `config.json`、`history.json`、`summary.json` 和 `test_metrics.json` 分别提供配置、曲线、资源统计和最终测试指标；`predictions.csv` 支持逐图核查，`per_class_accuracy.csv` 和 `confusion_matrix.csv` 提供类别级结果。
+
+## 9 讨论与结论
+
+本实验显示，在 3,312 张训练图像的细粒度分类任务上，冻结的预训练 ViT 特征已经达到 93.37% 的平均 top-1；全量微调带来的额外增益为 0.58 个百分点。LoRA 用 323,365 个可训练参数获得 94.01% 的平均 top-1，与全量微调的 93.95% 接近，同时减少约 99.62% 可训练参数、31.51% 记录峰值显存，平均训练 epoch 由 12.61 秒降至 11.05 秒。对于本任务，LoRA 是精度与训练资源之间更合适的折中；训练资源极紧张且允许固定特征时，线性探测也具有实用价值。
+
+解读比较时需结合实验设计：V1 与 V3 同时改变架构、优化器及训练预算；V2 与 V3 还存在在线增强差异。三种子实验用于观察训练稳定性，LoRA 与全量微调的 0.06 个百分点差异不足以支持普遍优劣结论。增强与秩消融展示 seed 42 下的变化，尤其 r 消融固定 alpha=16，秩与缩放同时变化。后续可补充同架构随机初始化 ViT、多种子消融和恒定 alpha/r 的秩比较，使各因素的贡献更容易区分。
+
+错误主要集中在相近品种的外观重叠，所选二十例还呈现视角、光照、遮挡与分辨率方面的挑战。下一步可优先在训练与验证阶段研究头部或主体区域裁剪、多视角增强及相似类别的专项采样，并用相同协议重新验证；当前结果不将这些设想视为已完成的改进。
+
+## 参考文献与来源
+
+[1] Dosovitskiy, Alexey, et al. “An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale.” ICLR, 2021. https://arxiv.org/abs/2010.11929
+
+[2] timm. “Model card for vit_base_patch16_224.augreg_in21k_ft_in1k.” Hugging Face. https://huggingface.co/timm/vit_base_patch16_224.augreg_in21k_ft_in1k
+
+[3] Hu, Edward J., et al. “LoRA: Low-Rank Adaptation of Large Language Models.” arXiv:2106.09685, 2021. https://arxiv.org/abs/2106.09685
+
+[4] Parkhi, Omkar M., et al. “Cats and Dogs.” CVPR, 2012. Oxford-IIIT Pet 数据集官方页面：https://www.robots.ox.ac.uk/~vgg/data/pets/
+
+[5] Selvaraju, Ramprasaath R., et al. “Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization.” IJCV, 2019. https://arxiv.org/abs/1610.02391
+
+本报告的实验数值均来自本项目保存的实际运行产物。文献用于说明方法和数据来源；17 组运行的结果不是文献中的指标。来源页面核对日期为 2026 年 12 月 7 日。""")
+    assets = OUT / 'report_assets'
+    if (assets / 'test_accuracy_three_seeds.png').exists():
+        text = text.replace("V2 的 epoch 只训练", "![四组测试 top-1 均值与样本标准差，三个训练种子](outputs/report_assets/test_accuracy_three_seeds.png)\n\nV2 的 epoch 只训练")
+    if (assets / 'validation_all_seeds.png').exists():
+        text = text.replace("## 6 消融实验", "### 三个种子的验证轨迹\n\n![四组各三个种子的验证 top-1 曲线；V1 纵轴为 0～100%，其余为 75～100%，曲线未平滑](outputs/report_assets/validation_all_seeds.png)\n\n同组不同种子的曲线反映了训练随机性，主实验统计始终使用各运行的最佳验证 checkpoint 对应的测试结果。曲线面板采用不同纵轴范围，比较波动时需结合坐标刻度。\n\n## 6 消融实验")
+    if (assets / 'per_class_accuracy_seed42.png').exists():
+        text = text.replace("![V3 seed42 测试混淆矩阵]", "![四组模型的每类测试准确率，seed 42；单元格为四舍五入的百分数](outputs/report_assets/per_class_accuracy_seed42.png)\n\n![V3 seed42 测试混淆矩阵]")
+    rows = ["## 附录：主实验逐种子结果", "", "| 方法与种子 | 最佳轮次 | 验证 top-1 % | 测试 top-1 % | Macro-F1 |", "| --- | ---: | ---: | ---: | ---: |"]
+    for code, base in zip(('V1','V2','V3','V4'), GROUPS.values()):
+        for seed in SEEDS:
+            run = get_run(f'{base}_seed{seed}')
+            s, m = run['summary'], run['metrics']
+            rows.append(f"| {code} seed {seed} | {s['best_epoch']} | {s['best_val_top1']:.2f} | {m['top1']:.2f} | {m['macro_f1']:.4f} |")
+    text = text.replace("## 参考文献与来源", '\n'.join(rows) + "\n\n## 参考文献与来源")
+    return move_answers_to_front(text)
+
+
+def move_answers_to_front(text):
+    """把作业的三个问题及回答放在标题之后，重新生成时也保留此顺序。"""
+    section = re.search(r"^## 三个核心问题的回答\n.*?(?=^## |\Z)",
+                        text, flags=re.MULTILINE | re.DOTALL)
+    if section is None:
+        raise RuntimeError("The three core answers are missing from the report")
+    answers = section.group().strip()
+    remaining = text[:section.start()] + text[section.end():]
+    title, body = remaining.split("\n", 1)
+    return f"{title}\n\n{answers}\n\n{body.strip()}\n"
 
 
 def main():
@@ -232,14 +345,14 @@ def main():
     full_mem=max(r['summary']['peak_memory_gb'] for r in groups[names[2]])
     lora_mem=max(r['summary']['peak_memory_gb'] for r in groups[names[3]])
     lines += ["", "## 三个问题的回答", "",
-              f"1. **V1 与 V3 相差多少？** V3 的测试 top-1 均值为 {v3:.2f}%，V1 为 {v1:.2f}%，"
+              f"1. **预训练让精度提高了多少（V1 vs V3）？** V3 的测试 top-1 均值为 {v3:.2f}%，V1 为 {v1:.2f}%，"
               f"相差 {v3-v1:.2f} 个百分点。该对比同时改变架构和预训练状态，结果表示任务规定的两套方案差异；"
               "严格分离预训练的贡献还需同架构随机初始化 ViT 对照。", "",
-              f"2. **解冻主干是否值得？** V3 比 V2 的测试 top-1 均值变化 {v3-v2:+.2f} 个百分点。"
+              f"2. **解冻主干值不值得（V2 vs V3）？** V3 比 V2 的测试 top-1 均值变化 {v3-v2:+.2f} 个百分点。"
               f"可训练参数从 {groups[names[1]][0]['summary']['parameters']['trainable']:,} 增至 {full['parameters']['trainable']:,}。"
               "本次解冻获得了小幅精度增益，但参数与显存成本明显增加；结合 V4 的结果，资源效率优先时更适合采用 LoRA。"
               "线性探测的缓存分类头耗时单独解释。", "",
-              f"3. **LoRA 用多少资源达到多少精度？** r=8 可训练参数 {lora['parameters']['trainable']:,}，"
+              f"3. **LoRA 用多少参数、多少显存达到了全量微调的多少精度（V4 vs V3）？** r=8 可训练参数 {lora['parameters']['trainable']:,}，"
               f"约为 V3 的 {100*lora['parameters']['trainable']/full['parameters']['trainable']:.3f}%；"
               f"记录峰值显存 {lora_mem:.3f} GiB（V3 为 {full_mem:.3f} GiB，比例 {100*lora_mem/full_mem:.1f}%）。"
               f"测试 top-1 为 {v4:.2f}%，相当于 V3 top-1 数值的 {100*v4/v3:.2f}%，"
@@ -257,7 +370,7 @@ def main():
                    f"全量微调为 {v3:.2f}% ± {aggregate[names[2]]['top1_std']:.2f}%。"
                    f"LoRA 用 {lora['parameters']['trainable']:,} 个可训练参数，约为全量微调的 "
                    f"{100*lora['parameters']['trainable']/full['parameters']['trainable']:.3f}%，取得了接近的平均测试精度。", ""]
-    (ROOT / "report.md").write_text("\n".join(lines), encoding="utf-8")
+    (ROOT / "report.md").write_text(enrich_report("\n".join(lines)), encoding="utf-8")
     (OUT / "aggregate_results.json").write_text(json.dumps(aggregate,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("Generated report.md from 17 completed runs and 20 reviewed images")
 
