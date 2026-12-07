@@ -1,0 +1,6 @@
+{
+  "prediction_source": "outputs/v3_full_seed42/predictions.csv",
+  "count": 20,
+  "selection_rule": "descending confidence, one per true class first; fill with remaining errors",
+  "review_requirement": "Fill error_type and visible_evidence after inspecting images; no automatic visual claims"
+}

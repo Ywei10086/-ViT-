@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "run_name": "v2_linear_mean_seed42",
+  "epoch": 100,
+  "epochs": 100,
+  "best_val_top1": 95.65217391304348,
+  "best_epoch": 10
+}

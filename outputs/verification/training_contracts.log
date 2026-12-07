@@ -1,0 +1,8 @@
+test_epoch_resume_matches_uninterrupted_with_dropout_and_momentum (test_training_contracts.TrainingContracts.test_epoch_resume_matches_uninterrupted_with_dropout_and_momentum) ... ok
+test_rank_ablation_has_distinct_run_names (test_training_contracts.TrainingContracts.test_rank_ablation_has_distinct_run_names) ... ok
+test_topk_macro_f1_and_species_are_distinct (test_training_contracts.TrainingContracts.test_topk_macro_f1_and_species_are_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.284s
+
+OK

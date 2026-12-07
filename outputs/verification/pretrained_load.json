@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "actual_pretrained_patch_weights_exactly_match": true,
+  "classifier_classes": 37,
+  "pretrained_file": "pretrained/vit_base_patch16_224.augreg_in21k_ft_in1k.safetensors"
+}

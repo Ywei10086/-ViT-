@@ -1,0 +1,102 @@
+[
+  {
+    "case": 1,
+    "path": "oxford-iiit-pet/images/boxer_200.jpg",
+    "true_class": "boxer",
+    "predicted_class": "american_bulldog",
+    "review_status": "reviewed",
+    "error_type": "姿态与视角",
+    "visible_evidence": "犬只侧躺，头部横倒且双眼闭合，面部褶皱与宽短口鼻占据主要可见区域。",
+    "notes": "该分类描述观察到的姿态，不断言它导致了误判。"
+  },
+  {
+    "case": 2,
+    "path": "oxford-iiit-pet/images/staffordshire_bull_terrier_33.jpg",
+    "true_class": "staffordshire_bull_terrier",
+    "predicted_class": "american_bulldog",
+    "review_status": "reviewed",
+    "error_type": "相似品种外观",
+    "visible_evidence": "犬只为白色宽头和短口鼻，身上有深色斑块，胸肩较厚实，垂耳贴近头部。",
+    "notes": "外观特征在相近犬种间可能共享；未据此判断数据标签有误。"
+  },
+  {
+    "case": 3,
+    "path": "oxford-iiit-pet/images/american_pit_bull_terrier_32.jpg",
+    "true_class": "american_pit_bull_terrier",
+    "predicted_class": "staffordshire_bull_terrier",
+    "review_status": "reviewed",
+    "error_type": "相似品种外观",
+    "visible_evidence": "近景突出宽头、折耳、短毛和深浅相间的虎斑纹，身体大部未呈现在画面中。",
+    "notes": "仅记录可见的近景形态，不能从单图核实血统或改动品种标签。"
+  },
+  {
+    "case": 4,
+    "path": "oxford-iiit-pet/images/basset_hound_68.jpg",
+    "true_class": "basset_hound",
+    "predicted_class": "beagle",
+    "review_status": "reviewed",
+    "error_type": "相似品种外观",
+    "visible_evidence": "犬只呈棕色头部、白色鼻梁与胸前和深色背部，长垂耳贴在脸颊两侧。",
+    "notes": "俯视拍摄且脚部处于雪中；保留官方标签，不从品种相似直接推断标注错误。"
+  },
+  {
+    "case": 5,
+    "path": "oxford-iiit-pet/images/Abyssinian_215.jpg",
+    "true_class": "Abyssinian",
+    "predicted_class": "Bengal",
+    "review_status": "reviewed",
+    "error_type": "姿态与视角",
+    "visible_evidence": "猫仰躺在地面，头部倒置、前爪抬起，身体上部靠近纸盒且部分位于画面外。",
+    "notes": "这种姿态下侧身轮廓和正常站姿不可见；这里只描述图像条件。"
+  },
+  {
+    "case": 6,
+    "path": "oxford-iiit-pet/images/Russian_Blue_8.jpg",
+    "true_class": "Russian_Blue",
+    "predicted_class": "Abyssinian",
+    "review_status": "reviewed",
+    "error_type": "分辨率/光照",
+    "visible_evidence": "图像较窄，头部及胸前毛色在高亮处接近浅白，躯干存在明显亮暗差，细部毛发纹理有限。",
+    "notes": "可见毛色和亮度不能直接等同于品种；不据此判断官方标签对错。"
+  },
+  {
+    "case": 7,
+    "path": "oxford-iiit-pet/images/american_bulldog_54.jpg",
+    "true_class": "american_bulldog",
+    "predicted_class": "boxer",
+    "review_status": "reviewed",
+    "error_type": "相似品种外观",
+    "visible_evidence": "犬只坐姿正面偏侧，虎斑短毛、黑色宽短口鼻、白色胸前和白色前腿均清楚可见。",
+    "notes": "面部及毛色是图中显著的共同外观线索；不是对误判原因的因果认定。"
+  },
+  {
+    "case": 8,
+    "path": "oxford-iiit-pet/images/miniature_pinscher_192.jpg",
+    "true_class": "miniature_pinscher",
+    "predicted_class": "chihuahua",
+    "review_status": "reviewed",
+    "error_type": "主体局部或遮挡",
+    "visible_evidence": "画面近距离呈现头部与前胸，一侧耳尖越过上边缘，红色玩具贴近口鼻，身体大部在画面外。",
+    "notes": "图像也有模糊和背景高亮，但本例以主体呈现不完整作为主分类。"
+  },
+  {
+    "case": 9,
+    "path": "oxford-iiit-pet/images/Birman_52.jpg",
+    "true_class": "Birman",
+    "predicted_class": "Siamese",
+    "review_status": "reviewed",
+    "error_type": "相似品种外观",
+    "visible_evidence": "猫具有蓝眼、深色面罩与耳朵、浅色躯干，蜷卧于纸箱内，白色足端仅局部露出。",
+    "notes": "纸箱遮住部分四肢；这些可见重点色特征不足以独立确认品种。"
+  },
+  {
+    "case": 10,
+    "path": "oxford-iiit-pet/images/saint_bernard_196.jpg",
+    "true_class": "saint_bernard",
+    "predicted_class": "japanese_chin",
+    "review_status": "reviewed",
+    "error_type": "相似品种外观",
+    "visible_evidence": "犬只可见圆眼、较短口鼻、耳缘长毛和浅棕躯干，照片边缘覆盖黑色圆形遮罩。",
+    "notes": "该单张照片不能核实品种与数据标签的对应关系；保留官方标签，不判定标注错误。"
+  }
+]

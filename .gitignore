@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.DS_Store
+.venv/
+data/
+checkpoints/
+cache/
+pretrained/
+logs/
+*.pt
+*.pth
+*.safetensors
+*.tar.gz
+*.zip
+outputs/**/events.out.tfevents.*

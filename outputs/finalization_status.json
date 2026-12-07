@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "training_runs": 17,
+  "test_evaluations": 17,
+  "reviewed_error_images": 20,
+  "report": "report.md",
+  "results_audit": "passed",
+  "lora_merge_verification": "passed"
+}

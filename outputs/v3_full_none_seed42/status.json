@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "run_name": "v3_full_none_seed42",
+  "epoch": 15,
+  "epochs": 15,
+  "best_val_top1": 95.65217391304348,
+  "best_epoch": 9
+}

@@ -1,0 +1,237 @@
+{
+  "Abyssinian": {
+    "precision": 0.9306930693069307,
+    "recall": 0.9591836734693877,
+    "f1-score": 0.9447236180904522,
+    "support": 98.0
+  },
+  "american_bulldog": {
+    "precision": 0.7384615384615385,
+    "recall": 0.96,
+    "f1-score": 0.8347826086956521,
+    "support": 100.0
+  },
+  "american_pit_bull_terrier": {
+    "precision": 0.8533333333333334,
+    "recall": 0.64,
+    "f1-score": 0.7314285714285714,
+    "support": 100.0
+  },
+  "basset_hound": {
+    "precision": 0.9791666666666666,
+    "recall": 0.94,
+    "f1-score": 0.9591836734693877,
+    "support": 100.0
+  },
+  "beagle": {
+    "precision": 0.9494949494949495,
+    "recall": 0.94,
+    "f1-score": 0.9447236180904522,
+    "support": 100.0
+  },
+  "Bengal": {
+    "precision": 0.831858407079646,
+    "recall": 0.94,
+    "f1-score": 0.8826291079812206,
+    "support": 100.0
+  },
+  "Birman": {
+    "precision": 0.8125,
+    "recall": 0.78,
+    "f1-score": 0.7959183673469388,
+    "support": 100.0
+  },
+  "Bombay": {
+    "precision": 0.8969072164948454,
+    "recall": 0.9886363636363636,
+    "f1-score": 0.9405405405405406,
+    "support": 88.0
+  },
+  "boxer": {
+    "precision": 0.9029126213592233,
+    "recall": 0.9393939393939394,
+    "f1-score": 0.9207920792079208,
+    "support": 99.0
+  },
+  "British_Shorthair": {
+    "precision": 0.9882352941176471,
+    "recall": 0.84,
+    "f1-score": 0.9081081081081082,
+    "support": 100.0
+  },
+  "chihuahua": {
+    "precision": 0.912621359223301,
+    "recall": 0.94,
+    "f1-score": 0.9261083743842364,
+    "support": 100.0
+  },
+  "Egyptian_Mau": {
+    "precision": 0.9659090909090909,
+    "recall": 0.8762886597938144,
+    "f1-score": 0.918918918918919,
+    "support": 97.0
+  },
+  "english_cocker_spaniel": {
+    "precision": 1.0,
+    "recall": 0.96,
+    "f1-score": 0.9795918367346939,
+    "support": 100.0
+  },
+  "english_setter": {
+    "precision": 0.98989898989899,
+    "recall": 0.98,
+    "f1-score": 0.9849246231155779,
+    "support": 100.0
+  },
+  "german_shorthaired": {
+    "precision": 0.9433962264150944,
+    "recall": 1.0,
+    "f1-score": 0.970873786407767,
+    "support": 100.0
+  },
+  "great_pyrenees": {
+    "precision": 0.9893617021276596,
+    "recall": 0.93,
+    "f1-score": 0.9587628865979382,
+    "support": 100.0
+  },
+  "havanese": {
+    "precision": 0.9433962264150944,
+    "recall": 1.0,
+    "f1-score": 0.970873786407767,
+    "support": 100.0
+  },
+  "japanese_chin": {
+    "precision": 0.9803921568627451,
+    "recall": 1.0,
+    "f1-score": 0.9900990099009901,
+    "support": 100.0
+  },
+  "keeshond": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 99.0
+  },
+  "leonberger": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1-score": 1.0,
+    "support": 100.0
+  },
+  "Maine_Coon": {
+    "precision": 0.8878504672897196,
+    "recall": 0.95,
+    "f1-score": 0.9178743961352657,
+    "support": 100.0
+  },
+  "miniature_pinscher": {
+    "precision": 0.9591836734693877,
+    "recall": 0.94,
+    "f1-score": 0.9494949494949495,
+    "support": 100.0
+  },
+  "newfoundland": {
+    "precision": 0.98,
+    "recall": 0.98,
+    "f1-score": 0.98,
+    "support": 100.0
+  },
+  "Persian": {
+    "precision": 0.9690721649484536,
+    "recall": 0.94,
+    "f1-score": 0.9543147208121827,
+    "support": 100.0
+  },
+  "pomeranian": {
+    "precision": 0.9893617021276596,
+    "recall": 0.93,
+    "f1-score": 0.9587628865979382,
+    "support": 100.0
+  },
+  "pug": {
+    "precision": 1.0,
+    "recall": 0.98,
+    "f1-score": 0.98989898989899,
+    "support": 100.0
+  },
+  "Ragdoll": {
+    "precision": 0.7766990291262136,
+    "recall": 0.8,
+    "f1-score": 0.7881773399014779,
+    "support": 100.0
+  },
+  "Russian_Blue": {
+    "precision": 0.9583333333333334,
+    "recall": 0.92,
+    "f1-score": 0.9387755102040817,
+    "support": 100.0
+  },
+  "saint_bernard": {
+    "precision": 0.9519230769230769,
+    "recall": 0.99,
+    "f1-score": 0.9705882352941176,
+    "support": 100.0
+  },
+  "samoyed": {
+    "precision": 0.9519230769230769,
+    "recall": 0.99,
+    "f1-score": 0.9705882352941176,
+    "support": 100.0
+  },
+  "scottish_terrier": {
+    "precision": 0.9705882352941176,
+    "recall": 1.0,
+    "f1-score": 0.9850746268656716,
+    "support": 99.0
+  },
+  "shiba_inu": {
+    "precision": 0.99,
+    "recall": 0.99,
+    "f1-score": 0.99,
+    "support": 100.0
+  },
+  "Siamese": {
+    "precision": 0.9504950495049505,
+    "recall": 0.96,
+    "f1-score": 0.9552238805970149,
+    "support": 100.0
+  },
+  "Sphynx": {
+    "precision": 1.0,
+    "recall": 0.94,
+    "f1-score": 0.9690721649484536,
+    "support": 100.0
+  },
+  "staffordshire_bull_terrier": {
+    "precision": 0.7294117647058823,
+    "recall": 0.6966292134831461,
+    "f1-score": 0.7126436781609196,
+    "support": 89.0
+  },
+  "wheaten_terrier": {
+    "precision": 0.9897959183673469,
+    "recall": 0.97,
+    "f1-score": 0.9797979797979798,
+    "support": 100.0
+  },
+  "yorkshire_terrier": {
+    "precision": 0.99,
+    "recall": 0.99,
+    "f1-score": 0.99,
+    "support": 100.0
+  },
+  "accuracy": 0.9351321886072499,
+  "macro avg": {
+    "precision": 0.9365723335183777,
+    "recall": 0.9345981581020718,
+    "f1-score": 0.934142462417035,
+    "support": 3669.0
+  },
+  "weighted avg": {
+    "precision": 0.9372849833034342,
+    "recall": 0.9351321886072499,
+    "f1-score": 0.9347640973828731,
+    "support": 3669.0
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "strategy": "scratch",
+  "seed": 42,
+  "augmentation": "randaugment",
+  "lora_r": 8,
+  "pooling": "cls",
+  "num_workers": 8,
+  "data_dir": "data",
+  "splits_dir": "splits",
+  "output_dir": "outputs",
+  "checkpoint_dir": "checkpoints",
+  "cache_dir": "cache/features",
+  "num_classes": 37,
+  "precision": "bf16",
+  "feature_batch_size": 64,
+  "allow_cpu": false,
+  "restart": false,
+  "resume": null,
+  "drop_path": 0.1,
+  "lora_alpha": 16,
+  "lora_dropout": 0.1,
+  "momentum": 0.9,
+  "grad_clip": 0.0,
+  "log_interval": 10,
+  "persistent_workers": false,
+  "epochs": 100,
+  "batch_size": 128,
+  "lr": 0.1,
+  "head_lr": 0.1,
+  "weight_decay": 0.0005,
+  "warmup_epochs": 5,
+  "label_smoothing": 0.0,
+  "variant": "v1_scratch",
+  "model_name": "resnet18",
+  "pretrained": false,
+  "optimizer": "sgd",
+  "amp": true,
+  "run_name": "v1_scratch_seed42",
+  "pretrained_file": "pretrained/vit_base_patch16_224.augreg_in21k_ft_in1k.safetensors",
+  "split_sha256": {
+    "train": "4554a1434b24b7a8236f4e169a6c811dd887af98be1dc7de69880ea9fe76c37b",
+    "val": "cb85c7aba27452a581a52b705ef66ff36324869920e378b9280bb33a6ddfcc86"
+  },
+  "preprocess": {
+    "input_size": [
+      3,
+      224,
+      224
+    ],
+    "interpolation": "bicubic",
+    "mean": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "std": [
+      0.5,
+      0.5,
+      0.5
+    ],
+    "crop_pct": 0.9,
+    "crop_mode": "center"
+  },
+  "device_name": "NVIDIA GeForce RTX 4080 SUPER",
+  "environment": {
+    "python": "3.12.3",
+    "torch": "2.8.0+cu128",
+    "cuda_runtime": "12.8",
+    "deterministic_algorithms": "warn_only"
+  }
+}

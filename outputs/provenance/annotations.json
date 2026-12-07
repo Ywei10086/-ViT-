@@ -1,0 +1,11 @@
+{
+  "url": "https://thor.robots.ox.ac.uk/pets/annotations.tar.gz",
+  "source_url": "https://www.robots.ox.ac.uk/~vgg/data/pets/data/annotations.tar.gz",
+  "algorithm": "md5",
+  "digest": "95a8c909bbe2e81eed6a22bccdf3f68f",
+  "target": "data/archives/annotations.tar.gz",
+  "size": 19173078,
+  "name": "annotations",
+  "sha256": "52425fb6de5c424942b7626b428656fcbd798db970a937df61750c0f1d358e91",
+  "verified_utc": "2026-12-07T06:30:52.263068+00:00"
+}

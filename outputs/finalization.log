@@ -1,0 +1,252 @@
+{
+  "checkpoint": "checkpoints/v4_lora_r8_seed42/best.pt",
+  "variant": "v4_lora",
+  "strategy": "lora",
+  "checkpoint_epoch": 8,
+  "class_order": [
+    "Abyssinian",
+    "american_bulldog",
+    "american_pit_bull_terrier",
+    "basset_hound",
+    "beagle",
+    "Bengal",
+    "Birman",
+    "Bombay",
+    "boxer",
+    "British_Shorthair",
+    "chihuahua",
+    "Egyptian_Mau",
+    "english_cocker_spaniel",
+    "english_setter",
+    "german_shorthaired",
+    "great_pyrenees",
+    "havanese",
+    "japanese_chin",
+    "keeshond",
+    "leonberger",
+    "Maine_Coon",
+    "miniature_pinscher",
+    "newfoundland",
+    "Persian",
+    "pomeranian",
+    "pug",
+    "Ragdoll",
+    "Russian_Blue",
+    "saint_bernard",
+    "samoyed",
+    "scottish_terrier",
+    "shiba_inu",
+    "Siamese",
+    "Sphynx",
+    "staffordshire_bull_terrier",
+    "wheaten_terrier",
+    "yorkshire_terrier"
+  ],
+  "confidence_definition": "softmax probability; not calibrated",
+  "inference_precision": "float32",
+  "lora_merged": true,
+  "lora_merge_verification": {
+    "method": "peft.merge_and_unload(safe_merge=True)",
+    "comparison_precision": "float32; CUDA and cuDNN TF32 disabled; AMP disabled",
+    "num_verification_images": 8,
+    "max_abs_logit_difference": 5.245208740234375e-06,
+    "mean_abs_logit_difference": 8.744364095036872e-07,
+    "atol": 0.0002,
+    "rtol": 0.0002,
+    "passed": true,
+    "same_top1_all": true,
+    "before_top1": [
+      9,
+      24,
+      23,
+      14,
+      3,
+      8,
+      19,
+      28
+    ],
+    "after_top1": [
+      9,
+      24,
+      23,
+      14,
+      3,
+      8,
+      19,
+      28
+    ],
+    "verification_images": [
+      "cache/inference_demo/00_British_Shorthair_21.jpg",
+      "cache/inference_demo/01_pomeranian_22.jpg",
+      "cache/inference_demo/02_Persian_43.jpg",
+      "cache/inference_demo/03_german_shorthaired_92.jpg",
+      "cache/inference_demo/04_basset_hound_34.jpg",
+      "cache/inference_demo/05_pug_74.jpg",
+      "cache/inference_demo/06_leonberger_68.jpg",
+      "cache/inference_demo/07_saint_bernard_57.jpg"
+    ]
+  },
+  "predictions": [
+    {
+      "image": "cache/inference_demo/00_British_Shorthair_21.jpg",
+      "top3": [
+        {
+          "label": 9,
+          "class": "British_Shorthair",
+          "confidence": 0.34566518664360046
+        },
+        {
+          "label": 26,
+          "class": "Ragdoll",
+          "confidence": 0.3015800714492798
+        },
+        {
+          "label": 23,
+          "class": "Persian",
+          "confidence": 0.06821755319833755
+        }
+      ]
+    },
+    {
+      "image": "cache/inference_demo/01_pomeranian_22.jpg",
+      "top3": [
+        {
+          "label": 24,
+          "class": "pomeranian",
+          "confidence": 0.871968686580658
+        },
+        {
+          "label": 29,
+          "class": "samoyed",
+          "confidence": 0.018755842000246048
+        },
+        {
+          "label": 18,
+          "class": "keeshond",
+          "confidence": 0.016854580491781235
+        }
+      ]
+    },
+    {
+      "image": "cache/inference_demo/02_Persian_43.jpg",
+      "top3": [
+        {
+          "label": 23,
+          "class": "Persian",
+          "confidence": 0.9528250694274902
+        },
+        {
+          "label": 20,
+          "class": "Maine_Coon",
+          "confidence": 0.009525279514491558
+        },
+        {
+          "label": 26,
+          "class": "Ragdoll",
+          "confidence": 0.00786550808697939
+        }
+      ]
+    },
+    {
+      "image": "cache/inference_demo/03_german_shorthaired_92.jpg",
+      "top3": [
+        {
+          "label": 14,
+          "class": "german_shorthaired",
+          "confidence": 0.935636043548584
+        },
+        {
+          "label": 2,
+          "class": "american_pit_bull_terrier",
+          "confidence": 0.006784058641642332
+        },
+        {
+          "label": 13,
+          "class": "english_setter",
+          "confidence": 0.005455471109598875
+        }
+      ]
+    },
+    {
+      "image": "cache/inference_demo/04_basset_hound_34.jpg",
+      "top3": [
+        {
+          "label": 3,
+          "class": "basset_hound",
+          "confidence": 0.9658568501472473
+        },
+        {
+          "label": 4,
+          "class": "beagle",
+          "confidence": 0.006884968839585781
+        },
+        {
+          "label": 28,
+          "class": "saint_bernard",
+          "confidence": 0.0022800429724156857
+        }
+      ]
+    },
+    {
+      "image": "cache/inference_demo/05_pug_74.jpg",
+      "top3": [
+        {
+          "label": 8,
+          "class": "boxer",
+          "confidence": 0.6848251223564148
+        },
+        {
+          "label": 28,
+          "class": "saint_bernard",
+          "confidence": 0.09331321716308594
+        },
+        {
+          "label": 1,
+          "class": "american_bulldog",
+          "confidence": 0.052107010036706924
+        }
+      ]
+    },
+    {
+      "image": "cache/inference_demo/06_leonberger_68.jpg",
+      "top3": [
+        {
+          "label": 19,
+          "class": "leonberger",
+          "confidence": 0.9352564811706543
+        },
+        {
+          "label": 28,
+          "class": "saint_bernard",
+          "confidence": 0.02339397929608822
+        },
+        {
+          "label": 22,
+          "class": "newfoundland",
+          "confidence": 0.010031444020569324
+        }
+      ]
+    },
+    {
+      "image": "cache/inference_demo/07_saint_bernard_57.jpg",
+      "top3": [
+        {
+          "label": 28,
+          "class": "saint_bernard",
+          "confidence": 0.6053277850151062
+        },
+        {
+          "label": 3,
+          "class": "basset_hound",
+          "confidence": 0.23296894133090973
+        },
+        {
+          "label": 4,
+          "class": "beagle",
+          "confidence": 0.08190203458070755
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

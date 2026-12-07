@@ -1,0 +1,55 @@
+{
+  "train": {
+    "samples": 3312,
+    "num_workers": 0,
+    "cache_mode": "none",
+    "cache_build_seconds": 0.0,
+    "cache_bytes": 0,
+    "cache_item_count": 0
+  },
+  "val": {
+    "samples": 368,
+    "num_workers": 0,
+    "cache_mode": "none",
+    "cache_build_seconds": 0.0,
+    "cache_bytes": 0,
+    "cache_item_count": 0
+  },
+  "feature_cache_extraction": {
+    "train": {
+      "seconds": 0.01374183688312769,
+      "cache_hit": true,
+      "samples": 3312,
+      "path": "cache/features/train_004c203e7243597aed47.pt",
+      "cold_seconds": 23.00467881700024,
+      "cold_peak_memory_gb": 0.7122483253479004,
+      "data_preparation": {
+        "samples": 3312,
+        "num_workers": 0,
+        "cache_mode": "tensor",
+        "cache_build_seconds": 19.644568137358874,
+        "cache_bytes": 1994194944,
+        "cache_item_count": 3312,
+        "loader_prepare_seconds": 19.692438723053783
+      }
+    },
+    "val": {
+      "seconds": 0.0014103800058364868,
+      "cache_hit": true,
+      "samples": 368,
+      "path": "cache/features/val_ec9e846c543c0b6af33c.pt",
+      "cold_seconds": 2.4575559780932963,
+      "cold_peak_memory_gb": 0.7122483253479004,
+      "data_preparation": {
+        "samples": 368,
+        "num_workers": 0,
+        "cache_mode": "tensor",
+        "cache_build_seconds": 2.10864215483889,
+        "cache_bytes": 221577216,
+        "cache_item_count": 368,
+        "loader_prepare_seconds": 2.119643820915371
+      }
+    }
+  },
+  "total_prepare_seconds_this_process": 0.9326857910491526
+}

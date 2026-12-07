@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "run_name": "v1_scratch_seed43",
+  "epoch": 100,
+  "epochs": 100,
+  "best_val_top1": 73.6413043478261,
+  "best_epoch": 89
+}

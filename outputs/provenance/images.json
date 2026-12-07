@@ -1,0 +1,11 @@
+{
+  "url": "https://thor.robots.ox.ac.uk/pets/images.tar.gz",
+  "source_url": "https://www.robots.ox.ac.uk/~vgg/data/pets/data/images.tar.gz",
+  "algorithm": "md5",
+  "digest": "5c4f3ee8e5d25df40f4fd59a7f44e54c",
+  "target": "data/archives/images.tar.gz",
+  "size": 791918971,
+  "name": "images",
+  "sha256": "67195c5e1c01f1ab5f9b6a5d22b8c27a580d896ece458917e61d459337fa318d",
+  "verified_utc": "2026-12-07T06:30:47.781286+00:00"
+}

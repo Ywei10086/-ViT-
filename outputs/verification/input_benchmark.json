@@ -1,0 +1,138 @@
+{
+  "status": "passed",
+  "formal_training": false,
+  "dataset_splits_read": [
+    "train",
+    "val"
+  ],
+  "test_set_read": false,
+  "checkpoint_written": false,
+  "config": {
+    "variant": "v1_scratch",
+    "strategy": "scratch",
+    "model_name": "resnet18",
+    "pretrained": false,
+    "num_classes": 37,
+    "epochs": 100,
+    "batch_size": 128,
+    "optimizer": "sgd",
+    "lr": 0.1,
+    "momentum": 0.9,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 5,
+    "label_smoothing": 0.0,
+    "augmentation": "randaugment",
+    "amp": true,
+    "precision": "bf16",
+    "data_dir": "data",
+    "splits_dir": "splits",
+    "output_dir": "outputs",
+    "checkpoint_dir": "checkpoints",
+    "num_workers": 8,
+    "seed": 42,
+    "grad_clip": 0.0,
+    "log_interval": 1000
+  },
+  "device": "NVIDIA GeForce RTX 4080 SUPER",
+  "torch": "2.8.0+cu128",
+  "same_initial_weights": true,
+  "same_seed_and_online_augmentation": true,
+  "warmup_excluded": true,
+  "epochs_per_mode": 1,
+  "optimizer": "SGD",
+  "post_epoch_weights_bitwise_identical": true,
+  "post_epoch_max_abs_weight_difference": 0.0,
+  "split_sha256": {
+    "train": "4554a1434b24b7a8236f4e169a6c811dd887af98be1dc7de69880ea9fe76c37b",
+    "val": "cb85c7aba27452a581a52b705ef66ff36324869920e378b9280bb33a6ddfcc86"
+  },
+  "baseline": {
+    "memory_cache": false,
+    "data_preparation_seconds": 0.06543607776984572,
+    "train_loader": {
+      "samples": 3312,
+      "num_workers": 8,
+      "cache_mode": "none",
+      "cache_build_seconds": 0.0,
+      "cache_bytes": 0,
+      "cache_item_count": 0,
+      "loader_prepare_seconds": 0.058674035128206015
+    },
+    "val_loader": {
+      "samples": 368,
+      "num_workers": 8,
+      "cache_mode": "none",
+      "cache_build_seconds": 0.0,
+      "cache_bytes": 0,
+      "cache_item_count": 0,
+      "loader_prepare_seconds": 0.006758379749953747
+    },
+    "train": {
+      "loss": 3.6233393742842375,
+      "top1": 2.6268115942028984,
+      "top5": 14.371980676328503,
+      "seconds": 5.878359518945217,
+      "images_per_second": 563.4224972674499,
+      "samples": 3312,
+      "data_wait_seconds": 3.862203083001077,
+      "data_wait_fraction": 0.6570205633993089
+    },
+    "val": {
+      "loss": 3.5973165553549062,
+      "top1": 2.1739130434782608,
+      "top5": 16.032608695652176,
+      "seconds": 1.3449645368382335,
+      "images_per_second": 273.6131622214374,
+      "samples": 368,
+      "data_wait_seconds": 1.2401501135900617,
+      "data_wait_fraction": 0.9220690060017706
+    },
+    "peak_memory_gb": 1.702171802520752
+  },
+  "cached": {
+    "memory_cache": true,
+    "data_preparation_seconds": 11.133974300697446,
+    "train_loader": {
+      "samples": 3312,
+      "num_workers": 8,
+      "cache_mode": "pil_rgb",
+      "cache_build_seconds": 8.727200177963823,
+      "cache_bytes": 1714745706,
+      "cache_item_count": 3312,
+      "loader_prepare_seconds": 8.785487724933773
+    },
+    "val_loader": {
+      "samples": 368,
+      "num_workers": 0,
+      "cache_mode": "tensor",
+      "cache_build_seconds": 2.342697565909475,
+      "cache_bytes": 221577216,
+      "cache_item_count": 368,
+      "loader_prepare_seconds": 2.348483960144222
+    },
+    "train": {
+      "loss": 3.6233393742842375,
+      "top1": 2.6268115942028984,
+      "top5": 14.371980676328503,
+      "seconds": 4.868108365684748,
+      "images_per_second": 680.3463997116946,
+      "samples": 3312,
+      "data_wait_seconds": 3.1293129636906087,
+      "data_wait_fraction": 0.6428190846672822
+    },
+    "val": {
+      "loss": 3.5973165553549062,
+      "top1": 2.1739130434782608,
+      "top5": 16.032608695652176,
+      "seconds": 0.1323837237432599,
+      "images_per_second": 2779.797920729935,
+      "samples": 368,
+      "data_wait_seconds": 0.07298210402950644,
+      "data_wait_fraction": 0.5512921223687984
+    },
+    "peak_memory_gb": 1.702171802520752
+  },
+  "train_throughput_speedup": 1.207524376487122,
+  "validation_speedup": 10.15959136673484,
+  "note": "CPU cache preparation is measured separately; OS file cache is not flushed. Single-epoch engineering benchmark, not a model-selection result."
+}

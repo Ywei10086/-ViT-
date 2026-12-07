@@ -1,0 +1,21 @@
+{
+  "train": {
+    "samples": 3312,
+    "num_workers": 8,
+    "cache_mode": "pil_rgb",
+    "cache_build_seconds": 8.399030786938965,
+    "cache_bytes": 1714745706,
+    "cache_item_count": 3312,
+    "loader_prepare_seconds": 8.448338615708053
+  },
+  "val": {
+    "samples": 368,
+    "num_workers": 0,
+    "cache_mode": "tensor",
+    "cache_build_seconds": 2.125886811874807,
+    "cache_bytes": 221577216,
+    "cache_item_count": 368,
+    "loader_prepare_seconds": 2.131879426073283
+  },
+  "total_prepare_seconds_this_process": 10.580597396939993
+}

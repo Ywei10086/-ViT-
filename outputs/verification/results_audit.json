@@ -1,0 +1,351 @@
+{
+  "status": "passed",
+  "audited_utc": "2026-12-07T07:58:29.995572+00:00",
+  "verified_training_runs": 17,
+  "verified_test_runs": 17,
+  "pending_test_runs": [],
+  "split_counts": {
+    "train": 3312,
+    "val": 368,
+    "test": 3669
+  },
+  "split_sha256": {
+    "train": "4554a1434b24b7a8236f4e169a6c811dd887af98be1dc7de69880ea9fe76c37b",
+    "val": "cb85c7aba27452a581a52b705ef66ff36324869920e378b9280bb33a6ddfcc86",
+    "test": "d4e27a4999c4ee65070a718eccfc34e3cd409258b85676dcf217a2eeb95fabe1"
+  },
+  "checkpoint_backups": [
+    {
+      "run_name": "v1_scratch_seed42",
+      "sha256": "ad39387fd7537213b8f10f6ad0c125887e2e2c0132f74e9b17f0ed49ed9aa8f3",
+      "size_bytes": 44864651,
+      "backup_manifest_matches": true,
+      "test_checkpoint_matches": true
+    },
+    {
+      "run_name": "v2_linear_cls_seed42",
+      "sha256": "640209c9693b9a4b8645b20a82a704faa5c4ce99a4c76333d6714258e4334895",
+      "size_bytes": 343371727,
+      "backup_manifest_matches": true,
+      "test_checkpoint_matches": true
+    },
+    {
+      "run_name": "v3_full_seed42",
+      "sha256": "0eb71aedd71ec9c429a563c5bef52667e7e3b380756ff7689e2ad2cbbc1155ed",
+      "size_bytes": 343369935,
+      "backup_manifest_matches": true,
+      "test_checkpoint_matches": true
+    },
+    {
+      "run_name": "v4_lora_r8_seed42",
+      "sha256": "61aedde36212df60ec163ba771f9c425e6add5a5ba6a2a7b2e4838011cb82766",
+      "size_bytes": 344688923,
+      "backup_manifest_matches": true,
+      "test_checkpoint_matches": true
+    }
+  ],
+  "method": "Read saved summaries/history/predictions only. Metrics independently recomputed with Python integer counts and F1 formula. No model inference or training.",
+  "top5_scope": "Checked range and source implementation; exported per-image top3 does not permit independent top5 recomputation.",
+  "issues": [],
+  "runs": [
+    {
+      "run_name": "v1_scratch_seed42",
+      "role": "main",
+      "training": "passed",
+      "epochs": 100,
+      "best_epoch": 94,
+      "best_val_top1": 75.81521739130434,
+      "test": "passed",
+      "test_top1": 66.36685745434724,
+      "test_macro_f1": 0.658562833985062
+    },
+    {
+      "run_name": "v1_scratch_seed43",
+      "role": "main",
+      "training": "passed",
+      "epochs": 100,
+      "best_epoch": 89,
+      "best_val_top1": 73.6413043478261,
+      "test": "passed",
+      "test_top1": 63.450531479967296,
+      "test_macro_f1": 0.6270720467400203
+    },
+    {
+      "run_name": "v1_scratch_seed44",
+      "role": "main",
+      "training": "passed",
+      "epochs": 100,
+      "best_epoch": 98,
+      "best_val_top1": 75.27173913043478,
+      "test": "passed",
+      "test_top1": 65.68547288089398,
+      "test_macro_f1": 0.6514703838492503
+    },
+    {
+      "run_name": "v2_linear_cls_seed42",
+      "role": "main",
+      "training": "passed",
+      "epochs": 100,
+      "best_epoch": 20,
+      "best_val_top1": 95.65217391304348,
+      "test": "passed",
+      "test_top1": 93.34968656309621,
+      "test_macro_f1": 0.9323594718675458
+    },
+    {
+      "run_name": "v2_linear_cls_seed43",
+      "role": "main",
+      "training": "passed",
+      "epochs": 100,
+      "best_epoch": 6,
+      "best_val_top1": 95.92391304347827,
+      "test": "passed",
+      "test_top1": 93.02262196783865,
+      "test_macro_f1": 0.9287825988831826
+    },
+    {
+      "run_name": "v2_linear_cls_seed44",
+      "role": "main",
+      "training": "passed",
+      "epochs": 100,
+      "best_epoch": 31,
+      "best_val_top1": 95.65217391304348,
+      "test": "passed",
+      "test_top1": 93.73126192423004,
+      "test_macro_f1": 0.9365620417062699
+    },
+    {
+      "run_name": "v3_full_seed42",
+      "role": "main",
+      "training": "passed",
+      "epochs": 15,
+      "best_epoch": 11,
+      "best_val_top1": 95.3804347826087,
+      "test": "passed",
+      "test_top1": 94.16734805124013,
+      "test_macro_f1": 0.9402870187250479
+    },
+    {
+      "run_name": "v3_full_seed43",
+      "role": "main",
+      "training": "passed",
+      "epochs": 15,
+      "best_epoch": 8,
+      "best_val_top1": 96.73913043478261,
+      "test": "passed",
+      "test_top1": 93.56772962660125,
+      "test_macro_f1": 0.93434529087156
+    },
+    {
+      "run_name": "v3_full_seed44",
+      "role": "main",
+      "training": "passed",
+      "epochs": 15,
+      "best_epoch": 13,
+      "best_val_top1": 95.1086956521739,
+      "test": "passed",
+      "test_top1": 94.11283728536385,
+      "test_macro_f1": 0.9400457336968773
+    },
+    {
+      "run_name": "v4_lora_r8_seed42",
+      "role": "main",
+      "training": "passed",
+      "epochs": 15,
+      "best_epoch": 8,
+      "best_val_top1": 95.3804347826087,
+      "test": "passed",
+      "test_top1": 93.81302807304442,
+      "test_macro_f1": 0.9366433096260838
+    },
+    {
+      "run_name": "v4_lora_r8_seed43",
+      "role": "main",
+      "training": "passed",
+      "epochs": 15,
+      "best_epoch": 10,
+      "best_val_top1": 96.46739130434783,
+      "test": "passed",
+      "test_top1": 93.59498500953939,
+      "test_macro_f1": 0.9344258853775185
+    },
+    {
+      "run_name": "v4_lora_r8_seed44",
+      "role": "main",
+      "training": "passed",
+      "epochs": 15,
+      "best_epoch": 9,
+      "best_val_top1": 95.3804347826087,
+      "test": "passed",
+      "test_top1": 94.63068956118833,
+      "test_macro_f1": 0.9452915947044804
+    },
+    {
+      "run_name": "v2_linear_mean_seed42",
+      "role": "pooling_ablation",
+      "training": "passed",
+      "epochs": 100,
+      "best_epoch": 10,
+      "best_val_top1": 95.65217391304348,
+      "test": "passed",
+      "test_top1": 93.26792041428182,
+      "test_macro_f1": 0.9319061859005682
+    },
+    {
+      "run_name": "v3_full_none_seed42",
+      "role": "augmentation_ablation",
+      "training": "passed",
+      "epochs": 15,
+      "best_epoch": 9,
+      "best_val_top1": 95.65217391304348,
+      "test": "passed",
+      "test_top1": 93.51321886072499,
+      "test_macro_f1": 0.934142462417035
+    },
+    {
+      "run_name": "v3_full_basic_seed42",
+      "role": "augmentation_ablation",
+      "training": "passed",
+      "epochs": 15,
+      "best_epoch": 8,
+      "best_val_top1": 96.19565217391305,
+      "test": "passed",
+      "test_top1": 93.37694194603434,
+      "test_macro_f1": 0.9325975575004871
+    },
+    {
+      "run_name": "v4_lora_r4_seed42",
+      "role": "rank_ablation",
+      "training": "passed",
+      "epochs": 15,
+      "best_epoch": 10,
+      "best_val_top1": 95.65217391304348,
+      "test": "passed",
+      "test_top1": 94.08558190242573,
+      "test_macro_f1": 0.9399015485163508
+    },
+    {
+      "run_name": "v4_lora_r16_seed42",
+      "role": "rank_ablation",
+      "training": "passed",
+      "epochs": 15,
+      "best_epoch": 9,
+      "best_val_top1": 95.1086956521739,
+      "test": "passed",
+      "test_top1": 93.64949577541564,
+      "test_macro_f1": 0.9356669609922302
+    }
+  ],
+  "main_three_seed_aggregates": {
+    "V1 ResNet-18 从零": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "top1_values": [
+        66.36685745434724,
+        63.450531479967296,
+        65.68547288089398
+      ],
+      "macro_f1_values": [
+        0.6585628339850622,
+        0.6270720467400202,
+        0.6514703838492503
+      ],
+      "top1_mean": 65.1676206050695,
+      "top1_std": 1.5255712149530172,
+      "macro_f1_mean": 0.6457017548581109,
+      "macro_f1_std": 0.01651893551825257,
+      "top5_mean": 91.65076769328608,
+      "top5_std": 0.15011094432504937,
+      "mean_train_epoch_seconds": 4.621003805991883,
+      "peak_memory_gb_mean": 1.701683521270752,
+      "train_peak_memory_gb_mean": 1.701683521270752,
+      "trainable_parameters": 11195493
+    },
+    "V2 ViT-B/16 线性探测": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "top1_values": [
+        93.34968656309621,
+        93.02262196783865,
+        93.73126192423004
+      ],
+      "macro_f1_values": [
+        0.9323594718675458,
+        0.9287825988831828,
+        0.9365620417062699
+      ],
+      "top1_mean": 93.3678568183883,
+      "top1_std": 0.35466923405002865,
+      "macro_f1_mean": 0.9325680374856662,
+      "macro_f1_std": 0.003893912861405181,
+      "top5_mean": 99.70927591532661,
+      "top5_std": 0.06859120955092311,
+      "mean_train_epoch_seconds": 0.10175714237615466,
+      "peak_memory_gb_mean": 0.7122483253479004,
+      "train_peak_memory_gb_mean": 0.064422607421875,
+      "trainable_parameters": 28453
+    },
+    "V3 ViT-B/16 全量微调": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "top1_values": [
+        94.16734805124011,
+        93.56772962660126,
+        94.11283728536387
+      ],
+      "macro_f1_values": [
+        0.9402870187250477,
+        0.9343452908715598,
+        0.9400457336968773
+      ],
+      "top1_mean": 93.94930498773508,
+      "top1_std": 0.33157604416997005,
+      "macro_f1_mean": 0.9382260144311616,
+      "macro_f1_std": 0.0033629698371738423,
+      "top5_mean": 99.78195693649495,
+      "top5_std": 0.027255382938129458,
+      "mean_train_epoch_seconds": 12.613604551915907,
+      "peak_memory_gb_mean": 5.345533847808838,
+      "train_peak_memory_gb_mean": 5.345533847808838,
+      "trainable_parameters": 85827109
+    },
+    "V4 ViT-B/16 + LoRA r=8": {
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "top1_values": [
+        93.81302807304442,
+        93.59498500953939,
+        94.63068956118833
+      ],
+      "macro_f1_values": [
+        0.9366433096260838,
+        0.9344258853775185,
+        0.9452915947044805
+      ],
+      "top1_mean": 94.01290088125738,
+      "top1_std": 0.5460154156924396,
+      "macro_f1_mean": 0.9387869299026943,
+      "macro_f1_std": 0.005741275181719593,
+      "top5_mean": 99.80921231943309,
+      "top5_std": 0.09441541605717226,
+      "mean_train_epoch_seconds": 11.045112596845462,
+      "peak_memory_gb_mean": 3.6613969802856445,
+      "train_peak_memory_gb_mean": 3.6613969802856445,
+      "trainable_parameters": 323365
+    }
+  },
+  "standard_deviation_definition": "Sample standard deviation (ddof=1), three training seeds 42/43/44",
+  "report_aggregate_comparison": "Builder has not written aggregate_results.json yet; independently recomputed values saved here"
+}

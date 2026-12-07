@@ -1,0 +1,117 @@
+{
+  "status": "complete",
+  "run_name": "v1_scratch_seed44",
+  "config": {
+    "strategy": "scratch",
+    "seed": 44,
+    "augmentation": "randaugment",
+    "lora_r": 8,
+    "pooling": "cls",
+    "num_workers": 8,
+    "data_dir": "data",
+    "splits_dir": "splits",
+    "output_dir": "outputs",
+    "checkpoint_dir": "checkpoints",
+    "cache_dir": "cache/features",
+    "num_classes": 37,
+    "precision": "bf16",
+    "feature_batch_size": 64,
+    "allow_cpu": false,
+    "restart": false,
+    "resume": null,
+    "drop_path": 0.1,
+    "lora_alpha": 16,
+    "lora_dropout": 0.1,
+    "momentum": 0.9,
+    "grad_clip": 0.0,
+    "log_interval": 10,
+    "persistent_workers": false,
+    "epochs": 100,
+    "batch_size": 128,
+    "lr": 0.1,
+    "head_lr": 0.1,
+    "weight_decay": 0.0005,
+    "warmup_epochs": 5,
+    "label_smoothing": 0.0,
+    "variant": "v1_scratch",
+    "model_name": "resnet18",
+    "pretrained": false,
+    "optimizer": "sgd",
+    "amp": true,
+    "memory_cache": true,
+    "cache_eval_tensor": true,
+    "run_name": "v1_scratch_seed44",
+    "pretrained_file": "pretrained/vit_base_patch16_224.augreg_in21k_ft_in1k.safetensors",
+    "split_sha256": {
+      "train": "4554a1434b24b7a8236f4e169a6c811dd887af98be1dc7de69880ea9fe76c37b",
+      "val": "cb85c7aba27452a581a52b705ef66ff36324869920e378b9280bb33a6ddfcc86"
+    },
+    "preprocess": {
+      "input_size": [
+        3,
+        224,
+        224
+      ],
+      "interpolation": "bicubic",
+      "mean": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "std": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "crop_pct": 0.9,
+      "crop_mode": "center"
+    },
+    "device_name": "NVIDIA GeForce RTX 4080 SUPER",
+    "environment": {
+      "python": "3.12.3",
+      "torch": "2.8.0+cu128",
+      "cuda_runtime": "12.8",
+      "deterministic_algorithms": "warn_only"
+    }
+  },
+  "config_sha256": "e25186382bfe92056df4476df9359f9b0fe6bdddd03e61aa84583676f885a0c9",
+  "parameters": {
+    "total": 11195493,
+    "trainable": 11195493,
+    "trainable_percent": 100.0
+  },
+  "epochs_completed": 100,
+  "best_val_top1": 75.27173913043478,
+  "best_epoch": 98,
+  "train_peak_memory_gb": 1.701683521270752,
+  "peak_memory_gb": 1.701683521270752,
+  "feature_extraction_peak_memory_gb": 0.0,
+  "feature_extraction": null,
+  "data_preparation": {
+    "train": {
+      "samples": 3312,
+      "num_workers": 8,
+      "cache_mode": "pil_rgb",
+      "cache_build_seconds": 7.945284733083099,
+      "cache_bytes": 1714745706,
+      "cache_item_count": 3312,
+      "loader_prepare_seconds": 7.988863300066441
+    },
+    "val": {
+      "samples": 368,
+      "num_workers": 0,
+      "cache_mode": "tensor",
+      "cache_build_seconds": 2.142480907961726,
+      "cache_bytes": 221577216,
+      "cache_item_count": 368,
+      "loader_prepare_seconds": 2.1477898103185
+    },
+    "total_prepare_seconds_this_process": 10.137011947110295
+  },
+  "mean_train_epoch_seconds": 4.632534220675007,
+  "mean_epoch_seconds": 4.7700216216780245,
+  "mean_train_images_per_second": 716.4548449072665,
+  "mean_data_wait_fraction": 0.6193038643444401,
+  "elapsed_this_process_seconds": 493.2841777722351,
+  "best_checkpoint": "checkpoints/v1_scratch_seed44/best.pt"
+}

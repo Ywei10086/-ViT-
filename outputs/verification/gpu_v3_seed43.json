@@ -1,0 +1,9 @@
+{
+  "phase": "v3_full_seed43_training",
+  "sample_count": 15,
+  "mean_gpu_utilization_percent": 72.86666666666666,
+  "min_percent": 0.0,
+  "max_percent": 100.0,
+  "interpretation": "15-second sample window; not whole-run average",
+  "raw_csv": "outputs/verification/gpu_v3_seed43.csv"
+}

@@ -1,0 +1,120 @@
+{
+  "split_seed": 42,
+  "training_seeds": [
+    42,
+    43,
+    44
+  ],
+  "main_runs": 12,
+  "additional_ablation_runs": 5,
+  "test_policy": "Train all predeclared settings first; evaluate each best checkpoint once at the end",
+  "experiments": [
+    {
+      "config": "configs/v1_scratch.yaml",
+      "variant": "v1_scratch",
+      "seed": 42,
+      "role": "main"
+    },
+    {
+      "config": "configs/v1_scratch.yaml",
+      "variant": "v1_scratch",
+      "seed": 43,
+      "role": "main"
+    },
+    {
+      "config": "configs/v1_scratch.yaml",
+      "variant": "v1_scratch",
+      "seed": 44,
+      "role": "main"
+    },
+    {
+      "config": "configs/v2_linear.yaml",
+      "variant": "v2_linear",
+      "seed": 42,
+      "role": "main"
+    },
+    {
+      "config": "configs/v2_linear.yaml",
+      "variant": "v2_linear",
+      "seed": 43,
+      "role": "main"
+    },
+    {
+      "config": "configs/v2_linear.yaml",
+      "variant": "v2_linear",
+      "seed": 44,
+      "role": "main"
+    },
+    {
+      "config": "configs/v3_full.yaml",
+      "variant": "v3_full",
+      "seed": 42,
+      "role": "main"
+    },
+    {
+      "config": "configs/v3_full.yaml",
+      "variant": "v3_full",
+      "seed": 43,
+      "role": "main"
+    },
+    {
+      "config": "configs/v3_full.yaml",
+      "variant": "v3_full",
+      "seed": 44,
+      "role": "main"
+    },
+    {
+      "config": "configs/v4_lora.yaml",
+      "variant": "v4_lora",
+      "seed": 42,
+      "role": "main"
+    },
+    {
+      "config": "configs/v4_lora.yaml",
+      "variant": "v4_lora",
+      "seed": 43,
+      "role": "main"
+    },
+    {
+      "config": "configs/v4_lora.yaml",
+      "variant": "v4_lora",
+      "seed": 44,
+      "role": "main"
+    },
+    {
+      "config": "configs/v2_linear.yaml",
+      "variant": "v2_linear",
+      "seed": 42,
+      "pooling": "mean",
+      "role": "pooling_ablation"
+    },
+    {
+      "config": "configs/v3_full.yaml",
+      "variant": "v3_full",
+      "seed": 42,
+      "augmentation": "none",
+      "role": "augmentation_ablation"
+    },
+    {
+      "config": "configs/v3_full.yaml",
+      "variant": "v3_full",
+      "seed": 42,
+      "augmentation": "basic",
+      "role": "augmentation_ablation"
+    },
+    {
+      "config": "configs/v4_lora.yaml",
+      "variant": "v4_lora",
+      "seed": 42,
+      "lora_r": 4,
+      "role": "rank_ablation"
+    },
+    {
+      "config": "configs/v4_lora.yaml",
+      "variant": "v4_lora",
+      "seed": 42,
+      "lora_r": 16,
+      "role": "rank_ablation"
+    }
+  ]
+}

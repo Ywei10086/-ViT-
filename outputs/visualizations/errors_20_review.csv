@@ -1,0 +1,21 @@
+case,path,true_class,predicted_class,confidence,cat_dog_error,review_status,error_type,visible_evidence,notes
+1,oxford-iiit-pet/images/boxer_200.jpg,boxer,american_bulldog,0.9863487482070923,0,reviewed,姿态与视角,犬只侧躺，头部横倒且双眼闭合，面部褶皱与宽短口鼻占据主要可见区域。,该分类描述观察到的姿态，不断言它导致了误判。
+2,oxford-iiit-pet/images/staffordshire_bull_terrier_33.jpg,staffordshire_bull_terrier,american_bulldog,0.9301653504371643,0,reviewed,相似品种外观,犬只为白色宽头和短口鼻，身上有深色斑块，胸肩较厚实，垂耳贴近头部。,外观特征在相近犬种间可能共享；未据此判断数据标签有误。
+3,oxford-iiit-pet/images/american_pit_bull_terrier_32.jpg,american_pit_bull_terrier,staffordshire_bull_terrier,0.9066543579101562,0,reviewed,相似品种外观,近景突出宽头、折耳、短毛和深浅相间的虎斑纹，身体大部未呈现在画面中。,仅记录可见的近景形态，不能从单图核实血统或改动品种标签。
+4,oxford-iiit-pet/images/basset_hound_68.jpg,basset_hound,beagle,0.9039350748062134,0,reviewed,相似品种外观,犬只呈棕色头部、白色鼻梁与胸前和深色背部，长垂耳贴在脸颊两侧。,俯视拍摄且脚部处于雪中；保留官方标签，不从品种相似直接推断标注错误。
+5,oxford-iiit-pet/images/Abyssinian_215.jpg,Abyssinian,Bengal,0.8716465830802917,0,reviewed,姿态与视角,猫仰躺在地面，头部倒置、前爪抬起，身体上部靠近纸盒且部分位于画面外。,这种姿态下侧身轮廓和正常站姿不可见；这里只描述图像条件。
+6,oxford-iiit-pet/images/Russian_Blue_8.jpg,Russian_Blue,Abyssinian,0.837681770324707,0,reviewed,色彩或光照受限,图像较窄，头部及胸前毛色在高亮处接近浅白，躯干存在明显亮暗差，细部毛发纹理有限。,可见毛色和亮度不能直接等同于品种；不据此判断官方标签对错。
+7,oxford-iiit-pet/images/american_bulldog_54.jpg,american_bulldog,boxer,0.8369268178939819,0,reviewed,相似品种外观,犬只坐姿正面偏侧，虎斑短毛、黑色宽短口鼻、白色胸前和白色前腿均清楚可见。,面部及毛色是图中显著的共同外观线索；不是对误判原因的因果认定。
+8,oxford-iiit-pet/images/miniature_pinscher_192.jpg,miniature_pinscher,chihuahua,0.8321743011474609,0,reviewed,主体局部或遮挡,画面近距离呈现头部与前胸，一侧耳尖越过上边缘，红色玩具贴近口鼻，身体大部在画面外。,图像也有模糊和背景高亮，但本例以主体呈现不完整作为主分类。
+9,oxford-iiit-pet/images/Birman_52.jpg,Birman,Siamese,0.8288118839263916,0,reviewed,相似品种外观,猫具有蓝眼、深色面罩与耳朵、浅色躯干，蜷卧于纸箱内，白色足端仅局部露出。,纸箱遮住部分四肢；这些可见重点色特征不足以独立确认品种。
+10,oxford-iiit-pet/images/saint_bernard_196.jpg,saint_bernard,japanese_chin,0.8208661079406738,0,reviewed,相似品种外观,犬只可见圆眼、较短口鼻、耳缘长毛和浅棕躯干，照片边缘覆盖黑色圆形遮罩。,该单张照片不能核实品种与数据标签的对应关系；保留官方标签，不判定标注错误。
+11,oxford-iiit-pet/images/Ragdoll_252.jpg,Ragdoll,Birman,0.81416916847229,0,reviewed,相似品种外观,浅色长毛、深色面罩与耳部、蓝眼睛同时出现；画面主要呈现头胸，布偶猫与伯曼猫的外观线索接近。,仅按可见外观归类，沿用数据集品种标注。
+12,oxford-iiit-pet/images/Sphynx_211.jpg,Sphynx,chihuahua,0.8093503713607788,1,reviewed,姿态与视角,猫被手托成直立姿态，四肢伸展，部分躯干被手遮住；大耳、少毛皮肤和面部轮廓非常突出。,此例为猫被预测成犬的跨物种错误；未据此断言单一成因。
+13,oxford-iiit-pet/images/Egyptian_Mau_85.jpg,Egyptian_Mau,Bengal,0.7980929613113403,0,reviewed,相似品种外观,躯干与腹侧有密集斑点，猫直立伸向台面，面部仅见侧脸；斑点纹理是两种猫共有的明显线索。,直立姿态也是次要挑战，不能仅凭图片核实血统或更改标签。
+14,oxford-iiit-pet/images/Persian_6.jpg,Persian,Maine_Coon,0.7430634498596191,0,reviewed,相似品种外观,灰色长毛、厚颈毛与额头条纹明显，耳部直立；头胸近景中长毛猫的轮廓相近。,沿用波斯猫标注，不把模型预测当作标签纠错依据。
+15,oxford-iiit-pet/images/British_Shorthair_47.jpg,British_Shorthair,Ragdoll,0.741563081741333,0,reviewed,相似品种外观,灰白双色毛、白色口鼻和胸部占据主要区域；抬头近景未完整展示身体及毛长分布。,双色毛色与脸部色块比完整体型更突出。
+16,oxford-iiit-pet/images/chihuahua_55.jpg,chihuahua,miniature_pinscher,0.7096439599990845,0,reviewed,相似品种外观,黑褐短毛、直立尖耳、细长前肢和眼上褐色斑块清晰；这些外观在小型犬之间容易重叠。,额头另有帽子装饰，作为可见次要因素记录。
+17,oxford-iiit-pet/images/Siamese_228.jpg,Siamese,Birman,0.643155574798584,0,reviewed,色彩或光照受限,窗外强光使背景大面积发白、脸部偏暗；浅色长毛与深色面罩并存，脸部细节对比受限。,外观也与伯曼猫相近，主类别按明显背光归类。
+18,oxford-iiit-pet/images/beagle_198.jpg,beagle,german_shorthaired,0.6268889307975769,0,reviewed,色彩或光照受限,画面呈黑白色调，毛色差异线索弱；侧脸垂耳、较长口鼻明显，颈巾遮住部分胸部。,描述的是图像可见色调，不是文件存储模式；RGB 文件仍可呈黑白内容。
+19,oxford-iiit-pet/images/Maine_Coon_242.jpg,Maine_Coon,Bengal,0.62125164270401,0,reviewed,分辨率不足,面部和毛发边缘较模糊，侧身虎斑纹及颈部饰物突出，细小耳毛与毛长线索难以分辨。,保留原始标注；不凭低分辨率外观断言标注错误。
+20,oxford-iiit-pet/images/great_pyrenees_195.jpg,great_pyrenees,saint_bernard,0.5637819766998291,0,reviewed,姿态与视角,犬伏卧且头贴地，四肢和身体比例被卧姿及长毛部分遮住；白色长毛与棕色面罩明显。,该案例同时具有与圣伯纳犬相近的面部色块。

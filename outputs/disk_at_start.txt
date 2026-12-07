@@ -1,0 +1,2 @@
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/md0         50G  861M   50G   2% /root/autodl-tmp

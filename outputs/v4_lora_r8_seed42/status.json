@@ -1,0 +1,8 @@
+{
+  "status": "complete",
+  "run_name": "v4_lora_r8_seed42",
+  "epoch": 15,
+  "epochs": 15,
+  "best_val_top1": 95.3804347826087,
+  "best_epoch": 8
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "path": "checkpoints/v1_scratch_seed42/best.pt",
+    "bytes": 44864651,
+    "sha256": "ad39387fd7537213b8f10f6ad0c125887e2e2c0132f74e9b17f0ed49ed9aa8f3"
+  },
+  {
+    "path": "checkpoints/v2_linear_cls_seed42/best.pt",
+    "bytes": 343371727,
+    "sha256": "640209c9693b9a4b8645b20a82a704faa5c4ce99a4c76333d6714258e4334895"
+  },
+  {
+    "path": "checkpoints/v3_full_seed42/best.pt",
+    "bytes": 343369935,
+    "sha256": "0eb71aedd71ec9c429a563c5bef52667e7e3b380756ff7689e2ad2cbbc1155ed"
+  },
+  {
+    "path": "checkpoints/v4_lora_r8_seed42/best.pt",
+    "bytes": 344688923,
+    "sha256": "61aedde36212df60ec163ba771f9c425e6add5a5ba6a2a7b2e4838011cb82766"
+  }
+]

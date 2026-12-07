@@ -1,0 +1,90 @@
+{
+  "status": "passed",
+  "torch": "2.8.0+cu128",
+  "cuda_runtime": "12.8",
+  "device": "NVIDIA GeForce RTX 4080 SUPER",
+  "synthetic_input_shape": [
+    2,
+    3,
+    224,
+    224
+  ],
+  "pretrained_download": false,
+  "dataset_read": false,
+  "strategies": [
+    {
+      "strategy": "scratch",
+      "parameters": {
+        "total": 11195493,
+        "trainable": 11195493,
+        "trainable_percent": 100.0
+      },
+      "loss": 3.4375,
+      "seconds": 0.872989647090435,
+      "peak_memory_gb": 0.17002534866333008,
+      "forward_backward_finite": true,
+      "freezing_contract_passed": true
+    },
+    {
+      "strategy": "linear",
+      "parameters": {
+        "total": 85827109,
+        "trainable": 28453,
+        "trainable_percent": 0.0331515302466963
+      },
+      "loss": 3.5078125,
+      "seconds": 0.03528864402323961,
+      "peak_memory_gb": 0.4001922607421875,
+      "forward_backward_finite": true,
+      "freezing_contract_passed": true
+    },
+    {
+      "strategy": "full",
+      "parameters": {
+        "total": 85827109,
+        "trainable": 85827109,
+        "trainable_percent": 100.0
+      },
+      "loss": 3.703125,
+      "seconds": 0.12357319425791502,
+      "peak_memory_gb": 0.7221236228942871,
+      "forward_backward_finite": true,
+      "freezing_contract_passed": true
+    },
+    {
+      "strategy": "lora",
+      "parameters": {
+        "total": 86150474,
+        "trainable": 323365,
+        "trainable_percent": 0.3753490665646251
+      },
+      "loss": 3.2578125,
+      "seconds": 0.06466416409239173,
+      "peak_memory_gb": 0.6535005569458008,
+      "forward_backward_finite": true,
+      "freezing_contract_passed": true,
+      "merge_max_abs_logit_error": 1.5310943126678467e-06,
+      "merge_equivalent_after_update": true
+    }
+  ],
+  "rank_parameter_counts": [
+    {
+      "rank": 4,
+      "total": 86003018,
+      "trainable": 175909,
+      "trainable_percent": 0.2045381709744186
+    },
+    {
+      "rank": 8,
+      "total": 86150474,
+      "trainable": 323365,
+      "trainable_percent": 0.3753490665646251
+    },
+    {
+      "rank": 16,
+      "total": 86445386,
+      "trainable": 618277,
+      "trainable_percent": 0.7152226724975235
+    }
+  ]
+}
